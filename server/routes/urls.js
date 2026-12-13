@@ -48,4 +48,20 @@ router.get("/my-urls", authMiddleware, async (req, res) => {
   }
 });
 
+router.delete("/:id", authMiddleware, async (req, res) => {
+  try {
+    const url = await Url.findById(req.params.id);
+    if (!url) return res.status(404).json({ message: "Not found" });
+
+    // Make sure this link belongs to the requesting user
+    if (url.user.toString() !== req.userId)
+      return res.status(403).json({ message: "Not authorized" });
+
+    await url.deleteOne();
+    res.json({ message: "Deleted" });
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
 module.exports = router;

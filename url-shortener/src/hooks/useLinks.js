@@ -33,5 +33,19 @@ export const useLinks = () => {
     return data;
   }, []);
 
-  return { links, loading, error, fetchLinks, createLink };
+  const deleteLink = useCallback(
+    async (id) => {
+      setLinks((prev) => prev.filter((l) => l._id !== id));
+      try {
+        const res = await apiFetch(`/api/${id}`, { method: "DELETE" });
+        if (!res.ok) throw new Error("Delete failed");
+      } catch (err) {
+        fetchLinks();
+        throw err;
+      }
+    },
+    [fetchLinks],
+  );
+
+  return { links, loading, error, fetchLinks, createLink, deleteLink };
 };

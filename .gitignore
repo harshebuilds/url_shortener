@@ -2,3 +2,4 @@
 /server/.env/
 /url-shortener/node_modules/
 /.vscode/
+TEST.md
